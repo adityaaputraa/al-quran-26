@@ -39,8 +39,10 @@ const Quran = ({ surahId, ayat }) => {
   const [loading, setLoading] = useState(!surahListCache.data);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
-  const [store] = useState(readStore);
+  const [store, setStore] = useState(readStore);
   const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => { setStore(readStore()); }, [surahId]);
 
   useEffect(() => {
     if (surahListCache.data) return undefined;

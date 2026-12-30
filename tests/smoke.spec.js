@@ -74,12 +74,15 @@ for (const [menu, heading] of subPages) {
   });
 }
 
-test('gagal fetch Qur-an menampilkan pesan dan tombol coba lagi', async ({ page }) => {
+test.describe('gagal fetch tanpa service worker', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('gagal fetch Qur-an menampilkan pesan dan tombol coba lagi', async ({ page }) => {
   await page.route('https://equran.id/api/v2/surat', (route) => route.abort());
   await page.goto('/');
   await page.getByRole('link', { name: /Al-Qur'an/i }).first().click();
   await expect(page.getByText("Gagal memuat data Al-Qur'an")).toBeVisible();
   await expect(page.getByRole('button', { name: /Coba Lagi/i })).toBeVisible();
+  });
 });
 
 test.describe('kejujuran lokasi Fase 2', () => {
