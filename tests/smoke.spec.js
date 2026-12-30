@@ -103,7 +103,7 @@ test.describe('kejujuran lokasi Fase 2', () => {
       await expect(page.getByText(time, { exact: true }).first()).toBeVisible();
     }
     await page.getByRole('button', { name: /Kiblat/i }).first().click();
-    await expect(page.getByText('294.67°')).toBeVisible();
+    await expect(page.getByText('294.67°', { exact: true })).toBeVisible();
     await expect(page.getByText(/8\.3\d\d km/)).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -115,7 +115,7 @@ test('izin lokasi ditolak tidak menampilkan Jakarta, kota manual bekerja', async
   await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+07:00'));
   await page.goto('/');
   await page.getByRole('button', { name: /Shalat/i }).first().click();
-  await expect(page.getByText('Lokasi belum dipilih')).toBeVisible();
+  await expect(page.getByText('Lokasi belum dipilih', { exact: true })).toBeVisible();
   await expect(page.getByText(/Jakarta, Indonesia \(Otomatis\)/)).toHaveCount(0);
   await page.getByRole('button', { name: /Gunakan lokasi perangkat/i }).click();
   await expect(page.getByText(/Izin lokasi ditolak/)).toBeVisible();
