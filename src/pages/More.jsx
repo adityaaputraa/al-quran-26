@@ -1,33 +1,34 @@
-import { useState } from 'react';
+import { lazy, Suspense } from 'react';
+import { handleLinkClick } from '../lib/router';
 import {
   Calculator, Calendar as CalendarIcon, GraduationCap, Users,
   Settings as SettingsIcon, Heart, Shield, BookOpen, MessageSquare,
   Gift, LayoutGrid, Award, ChevronRight, Database
 } from 'lucide-react';
-import Dzikir from './Dzikir';
-import Zakat from './Zakat';
-import Pustaka from './Pustaka';
-import Mengaji from './Mengaji';
-import Masjid from './Masjid';
-import Settings from './Settings';
-import Haji from './Haji';
-import Calendar from './Calendar';
-import SumberData from './SumberData';
+const Dzikir = lazy(() => import('./Dzikir'));
+const Zakat = lazy(() => import('./Zakat'));
+const Pustaka = lazy(() => import('./Pustaka'));
+const Mengaji = lazy(() => import('./Mengaji'));
+const Masjid = lazy(() => import('./Masjid'));
+const Settings = lazy(() => import('./Settings'));
+const Haji = lazy(() => import('./Haji'));
+const Calendar = lazy(() => import('./Calendar'));
+const SumberData = lazy(() => import('./SumberData'));
 
-const MenuItem = ({ icon: Icon, label, color, onClick }) => (
-  <button
-    onClick={onClick}
+const MenuItem = ({ icon: Icon, label, color, id }) => (
+  <a
+    href={`/lainnya/${id}`}
+    onClick={(e) => handleLinkClick(e, `/lainnya/${id}`)}
     className="flex flex-col items-center gap-4 p-6 bg-white dark:bg-white/5 rounded-[2rem] border border-gray-100 dark:border-white/10 hover:border-gold transition-all group w-full"
   >
     <div className={`p-4 rounded-2xl ${color} text-white group-hover:scale-110 transition-transform`}>
       <Icon size={24} />
     </div>
     <span className="font-bold text-sm text-center">{label}</span>
-  </button>
+  </a>
 );
 
-const More = () => {
-  const [activeSubPage, setActiveSubPage] = useState(null);
+const More = ({ subPage: activeSubPage }) => {
 
   const menuItems = [
     { id: 'zakat', icon: Calculator, label: 'Kalkulator Zakat', color: 'bg-green-500' },
@@ -63,9 +64,10 @@ const More = () => {
   if (activeSubPage) {
     return (
       <div className="space-y-6">
-        <button onClick={() => setActiveSubPage(null)} className="text-gold flex items-center gap-2 font-medium">
+        <a href="/lainnya" onClick={(e) => handleLinkClick(e, '/lainnya')} className="text-gold flex items-center gap-2 font-medium min-h-11">
           <ChevronRight size={20} className="rotate-180" /> Kembali
-        </button>
+        </a>
+        <Suspense fallback={<div className="h-40 bg-gray-100 dark:bg-white/5 rounded-3xl shimmer" role="status" aria-label="Memuat halaman" />}>
         {renderSubPage() || (
           <div className="bg-white dark:bg-white/5 p-20 rounded-[3rem] text-center border border-gray-100 dark:border-white/10">
             <div className="w-20 h-20 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto mb-6">
@@ -75,6 +77,7 @@ const More = () => {
             <p className="text-gray-500">Kami sedang menyiapkan fitur terbaik untuk Anda.</p>
           </div>
         )}
+        </Suspense>
       </div>
     );
   }
@@ -87,7 +90,6 @@ const More = () => {
           <MenuItem
             key={item.id}
             {...item}
-            onClick={() => setActiveSubPage(item.id)}
           />
         ))}
       </div>

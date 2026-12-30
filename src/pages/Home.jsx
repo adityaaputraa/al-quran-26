@@ -5,6 +5,8 @@ import { dailyHadiths, dailyVerses } from '../data/dailyContent';
 import { usePrayerTimes } from '../hooks/usePrayerTimes';
 import { getFormattedDate, getGreeting, getHijriDate } from '../utils/dateUtils';
 import { formatTime } from '../utils/prayer';
+import { handleLinkClick } from '../lib/router';
+import { readStore, currentStreak, khatamProgress, setKhatamDays } from '../lib/readingStore';
 
 const HABIT_KEY = 'mega-islam-habits-v1';
 const HABITS = [
@@ -33,6 +35,7 @@ const Home = () => {
   const prayerData = usePrayerTimes();
   const [habits, setHabits] = useState(readHabits);
   const [countdown, setCountdown] = useState('--:--:--');
+  const [reading, setReading] = useState(readStore);
   const day = new Date().getDate();
   const verse = dailyVerses[day % dailyVerses.length];
   const hadith = dailyHadiths[day % dailyHadiths.length];
@@ -110,6 +113,51 @@ const Home = () => {
               <p className="text-xl font-mono font-bold">{countdown}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/10 space-y-4" aria-label="Bacaan dan target khatam">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h4 className="font-bold flex items-center gap-2"><BookOpen size={18} className="text-gold" /> Bacaan Anda</h4>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              {reading.lastRead
+                ? `Terakhir dibaca ${reading.lastRead.namaLatin || `Surah ${reading.lastRead.surah}`} ayat ${reading.lastRead.ayat} · `
+                : 'Belum ada bacaan tercatat · '}
+              {currentStreak(reading.readingDays)} hari beruntun · {reading.bookmarks.length} bookmark
+            </p>
+          </div>
+          {reading.lastRead && (
+            <a
+              href={`/quran/${reading.lastRead.surah}/${reading.lastRead.ayat}`}
+              onClick={(e) => handleLinkClick(e, `/quran/${reading.lastRead.surah}/${reading.lastRead.ayat}`)}
+              className="inline-flex min-h-11 items-center px-5 rounded-xl bg-gold text-white font-bold"
+            >
+              Lanjutkan
+            </a>
+          )}
+        </div>
+        <div>
+          <div className="flex flex-wrap justify-between gap-2 text-sm">
+            <span>Target khatam {reading.khatamDays} hari · {khatamProgress(reading).read} ayat tercatat ({khatamProgress(reading).percent}%)</span>
+            <span>Sekitar {khatamProgress(reading).dailyTarget} ayat per hari</span>
+          </div>
+          <div className="h-3 mt-2 rounded-full bg-gray-100 dark:bg-white/10 overflow-hidden" role="progressbar" aria-valuenow={khatamProgress(reading).percent} aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan khatam">
+            <div className="h-full bg-gold" style={{ width: `${khatamProgress(reading).percent}%` }} />
+          </div>
+          <label className="mt-3 flex items-center gap-3 text-sm">
+            Durasi target
+            <select
+              value={reading.khatamDays}
+              onChange={(e) => setReading(setKhatamDays(Number(e.target.value)))}
+              className="min-h-11 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3"
+            >
+              <option value={30}>30 hari</option>
+              <option value={60}>60 hari</option>
+              <option value={90}>90 hari</option>
+            </select>
+          </label>
+          <p className="text-xs text-gray-400 mt-2">Kemajuan dihitung dari ayat yang Anda buka di aplikasi ini dan hanya tersimpan di perangkat.</p>
         </div>
       </section>
 

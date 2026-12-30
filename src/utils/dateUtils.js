@@ -1,6 +1,3 @@
-import { format } from 'date-fns';
-import { id } from 'date-fns/locale';
-
 export const getGreeting = () => {
   const hour = new Date().getHours();
   if (hour < 11) return 'Selamat Pagi';
@@ -16,5 +13,5 @@ export const getHijriDate = () => {
 };
 
 export const getFormattedDate = () => {
-  return format(new Date(), 'EEEE, d MMMM yyyy', { locale: id });
+  return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
 };

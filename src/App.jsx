@@ -1,23 +1,31 @@
-import { useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { LocationProvider } from './context/LocationContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Quran from './pages/Quran';
-import Prayer from './pages/Prayer';
-import Qibla from './pages/Qibla';
-import More from './pages/More';
+import { useRoute } from './lib/router';
+
+const Quran = lazy(() => import('./pages/Quran'));
+const Prayer = lazy(() => import('./pages/Prayer'));
+const Qibla = lazy(() => import('./pages/Qibla'));
+const More = lazy(() => import('./pages/More'));
+
+const Loading = () => (
+  <div className="space-y-4" role="status" aria-label="Memuat halaman">
+    <div className="h-10 w-48 bg-gray-100 dark:bg-white/5 rounded-2xl shimmer" />
+    <div className="h-40 bg-gray-100 dark:bg-white/5 rounded-3xl shimmer" />
+  </div>
+);
 
 function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const route = useRoute();
 
   const renderContent = () => {
-    switch (activeTab) {
-      case 'home': return <Home />;
-      case 'quran': return <Quran />;
+    switch (route.page) {
+      case 'quran': return <Quran surahId={route.surah} ayat={route.ayat} />;
       case 'prayer': return <Prayer />;
       case 'qibla': return <Qibla />;
-      case 'more': return <More />;
+      case 'more': return <More subPage={route.subPage} />;
       default: return <Home />;
     }
   };
@@ -25,8 +33,8 @@ function App() {
   return (
     <ThemeProvider>
       <LocationProvider>
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-          {renderContent()}
+        <Layout activeTab={route.page}>
+          <Suspense fallback={<Loading />}>{renderContent()}</Suspense>
         </Layout>
       </LocationProvider>
     </ThemeProvider>
