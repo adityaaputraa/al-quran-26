@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Home, Book, Clock, Navigation, Grid, Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { handleLinkClick } from '../lib/router';
@@ -35,6 +35,16 @@ const SidebarItem = ({ icon: Icon, label, active, path, collapsed }) => (
 const Layout = ({ children, activeTab }) => {
   const { isDark, toggleTheme } = useTheme();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
 
   const tabs = [
     { id: 'home', label: 'Beranda', icon: Home, path: '/' },
@@ -102,6 +112,11 @@ const Layout = ({ children, activeTab }) => {
           </button>
         </header>
 
+        {!online && (
+          <p role="status" className="mx-6 mt-4 rounded-2xl bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200 px-4 py-3 text-sm">
+            Anda sedang offline. Halaman dan surah yang pernah dibuka tetap bisa dibaca; audio dan data baru menunggu jaringan.
+          </p>
+        )}
         <div className="max-w-7xl mx-auto p-6 bg-islamic min-h-screen">
           {children}
         </div>
