@@ -11,6 +11,12 @@ module.exports = {
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: 'detect' } },
   plugins: ['react-refresh'],
+  overrides: [
+    {
+      files: ['playwright.config.js', 'tests/**/*.js', 'vite.config.js', 'tailwind.config.js'],
+      env: { node: true },
+    },
+  ],
   rules: {
     'no-undef': 'error',
     'react/jsx-no-undef': 'error',
