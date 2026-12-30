@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin, Navigation, Phone, Clock } from 'lucide-react';
 
 const Masjid = () => {

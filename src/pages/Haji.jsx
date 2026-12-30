@@ -1,4 +1,3 @@
-import React from 'react';
 import { Shield, Map, BookOpen, CheckCircle } from 'lucide-react';
 
 const Haji = () => {
@@ -53,7 +52,7 @@ const Haji = () => {
               <div className="p-4 rounded-2xl bg-gray-50 dark:bg-white/5">
                 <p className="font-bold text-sm mb-2">Talbiyah</p>
                 <p className="font-amiri text-xl text-right mb-2">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ...</p>
-                <p className="text-[10px] text-gray-500">"Labbaikallahumma Labbaik..."</p>
+                <p className="text-[10px] text-gray-500">&quot;Labbaikallahumma Labbaik...&quot;</p>
               </div>
               <button className="w-full text-gold font-bold text-sm">Lihat Semua Doa</button>
             </div>

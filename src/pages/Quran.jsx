@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Search, Book, Play, Pause, Bookmark, ChevronRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Search, Play, Pause, Bookmark, ChevronRight } from 'lucide-react';
 
 const Quran = () => {
   const [surahs, setSurahs] = useState([]);
@@ -28,7 +28,7 @@ const Quran = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <h2 className="text-3xl font-bold">Al-Qur'an</h2>
+        <h2 className="text-3xl font-bold">Al-Qur&apos;an</h2>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
           <input

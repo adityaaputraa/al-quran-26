@@ -1,7 +1,6 @@
-import React from 'react';
 import { usePrayerTimes } from '../hooks/usePrayerTimes';
 import { format } from 'date-fns';
-import { Clock, MapPin, Bell, Info } from 'lucide-react';
+import { MapPin, Bell, Info } from 'lucide-react';
 
 const PrayerCard = ({ name, time, isActive }) => (
   <div className={`p-6 rounded-3xl border transition-all ${
@@ -80,7 +79,7 @@ const Prayer = () => {
             <div>
               <p className="font-amiri text-2xl text-right mb-2">أُصَلِّي فَرْضَ الظُّهْرِ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى</p>
               <p className="text-xs text-gold font-medium mb-1 italic">Ushollii fardhodh dhuhr...</p>
-              <p className="text-xs opacity-70">"Aku niat melakukan shalat fardhu dzuhur..."</p>
+              <p className="text-xs opacity-70">&quot;Aku niat melakukan shalat fardhu dzuhur...&quot;</p>
             </div>
           </div>
           <button className="w-full mt-8 py-4 border border-white/20 rounded-2xl font-bold hover:bg-white/5 transition-colors">

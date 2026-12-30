@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
 
 test('verify super islam app', async ({ page }) => {
   await page.goto('http://localhost:5173');

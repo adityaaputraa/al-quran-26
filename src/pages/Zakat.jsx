@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Calculator, Info, CheckCircle2 } from 'lucide-react';
 
 const Zakat = () => {

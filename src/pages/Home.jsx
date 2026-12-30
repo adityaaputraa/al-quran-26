@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { getGreeting, getHijriDate, getFormattedDate } from '../utils/dateUtils';
 import { dailyVerses, dailyHadiths } from '../data/dailyContent';
 import { usePrayerTimes } from '../hooks/usePrayerTimes';
@@ -107,7 +107,7 @@ const Home = () => {
               <span className="text-xs text-gray-500">{verse.ref}</span>
             </div>
             <p className="text-2xl font-amiri text-right leading-loose mb-4" dir="rtl">{verse.text}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400 italic">"{verse.translation}"</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400 italic">&quot;{verse.translation}&quot;</p>
           </div>
 
           <div className="bg-white dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/10">
@@ -116,7 +116,7 @@ const Home = () => {
               <span className="text-xs text-gray-500">{hadith.ref}</span>
             </div>
             <p className="text-xl font-amiri text-right leading-loose mb-4" dir="rtl">{hadith.text}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400 italic">"{hadith.translation}"</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400 italic">&quot;{hadith.translation}&quot;</p>
           </div>
         </div>
 

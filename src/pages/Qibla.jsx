@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Compass, Navigation2, Globe } from 'lucide-react';
 
 const Qibla = () => {

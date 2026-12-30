@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RotateCcw, Volume2, ChevronRight, Heart } from 'lucide-react';
 
 const Dzikir = () => {

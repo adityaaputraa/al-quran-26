@@ -1,4 +1,3 @@
-import React from 'react';
 import { Book, PlayCircle } from 'lucide-react';
 
 const letters = [

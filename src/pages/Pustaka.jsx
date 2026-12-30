@@ -1,5 +1,4 @@
-import React from 'react';
-import { BookOpen, Star, Info, ShieldCheck } from 'lucide-react';
+import { Star, Info, ShieldCheck } from 'lucide-react';
 
 const Pustaka = () => {
   const sections = [

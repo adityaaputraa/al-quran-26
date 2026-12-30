@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Calculator, Calendar as CalendarIcon, GraduationCap, Users,
   Settings as SettingsIcon, Heart, Shield, BookOpen, MessageSquare,
-  Gift, LayoutGrid, Award, ChevronRight
+  Gift, LayoutGrid, Award, ChevronRight, Database
 } from 'lucide-react';
 import Dzikir from './Dzikir';
 import Zakat from './Zakat';
@@ -12,6 +12,7 @@ import Masjid from './Masjid';
 import Settings from './Settings';
 import Haji from './Haji';
 import Calendar from './Calendar';
+import SumberData from './SumberData';
 
 const MenuItem = ({ icon: Icon, label, color, onClick }) => (
   <button
@@ -41,6 +42,7 @@ const More = () => {
     { id: 'kajian', icon: MessageSquare, label: 'Kajian Online', color: 'bg-pink-500' },
     { id: 'infaq', icon: Gift, label: 'Infaq & Sedekah', color: 'bg-amber-500' },
     { id: 'habit', icon: LayoutGrid, label: 'Habit Tracker', color: 'bg-slate-500' },
+    { id: 'sumber-data', icon: Database, label: 'Sumber Data', color: 'bg-emerald-600' },
   ];
 
   const renderSubPage = () => {
@@ -53,6 +55,7 @@ const More = () => {
       case 'settings': return <Settings />;
       case 'haji': return <Haji />;
       case 'calendar': return <Calendar />;
+      case 'sumber-data': return <SumberData />;
       default: return null;
     }
   };
