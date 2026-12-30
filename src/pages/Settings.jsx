@@ -1,4 +1,4 @@
-import { Bell, Globe, Type, Shield, HelpCircle } from 'lucide-react';
+import { Bell, Globe, Type, Shield, HelpCircle, ChevronRight } from 'lucide-react';
 
 const SettingRow = ({ icon: Icon, label, value, color }) => (
   <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-2xl cursor-pointer hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">

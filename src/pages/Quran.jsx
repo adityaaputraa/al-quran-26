@@ -1,20 +1,66 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Play, Pause, Bookmark, ChevronRight } from 'lucide-react';
+import { Search, Play, Pause, Bookmark, ChevronRight, RefreshCw, WifiOff } from 'lucide-react';
+
+// Cache sederhana per sesi agar daftar/detail surah tidak diunduh berulang.
+const surahListCache = { data: null };
+const surahDetailCache = new Map();
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`Server merespons ${res.status}`);
+    const json = await res.json();
+    if (!json || json.data == null) throw new Error('Data tidak ditemukan');
+    return json.data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const FetchError = ({ message, onRetry }) => (
+  <div className="bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-3xl p-10 text-center space-y-4" role="alert">
+    <WifiOff className="mx-auto text-gold" size={40} />
+    <h3 className="text-xl font-bold">Gagal memuat data Al-Qur&apos;an</h3>
+    <p className="text-gray-500 max-w-md mx-auto">
+      {message} Periksa koneksi internet Anda, lalu coba lagi. Data bersumber dari equran.id.
+    </p>
+    <button onClick={onRetry} className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-white rounded-xl font-bold">
+      <RefreshCw size={18} /> Coba Lagi
+    </button>
+  </div>
+);
 
 const Quran = () => {
-  const [surahs, setSurahs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [surahs, setSurahs] = useState(surahListCache.data ?? []);
+  const [loading, setLoading] = useState(!surahListCache.data);
+  const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
   const [selectedSurah, setSelectedSurah] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    fetch('https://equran.id/api/v2/surat')
-      .then(res => res.json())
+    if (surahListCache.data) return undefined;
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    fetchJson('https://equran.id/api/v2/surat')
       .then(data => {
-        setSurahs(data.data);
-        setLoading(false);
+        surahListCache.data = data;
+        if (!cancelled) {
+          setSurahs(data);
+          setLoading(false);
+        }
+      })
+      .catch(err => {
+        if (!cancelled) {
+          setError(err.name === 'AbortError' ? 'Koneksi terlalu lama merespons.' : 'Server data sedang tidak dapat dijangkau.');
+          setLoading(false);
+        }
       });
-  }, []);
+    return () => { cancelled = true; };
+  }, [reloadKey]);
 
   const filteredSurahs = surahs.filter(s =>
     s.namaLatin.toLowerCase().includes(search.toLowerCase()) ||
@@ -47,6 +93,8 @@ const Quran = () => {
             <div key={i} className="h-24 bg-gray-100 dark:bg-white/5 rounded-2xl shimmer"></div>
           ))}
         </div>
+      ) : error ? (
+        <FetchError message={error} onRetry={() => setReloadKey(k => k + 1)} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredSurahs.map((surah) => (
@@ -77,27 +125,59 @@ const Quran = () => {
 };
 
 const SurahView = ({ surahId, onBack }) => {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(() => surahDetailCache.get(surahId) ?? null);
+  const [loading, setLoading] = useState(() => !surahDetailCache.has(surahId));
+  const [error, setError] = useState(null);
+  const [audioError, setAudioError] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const audioRef = useRef(null);
 
   useEffect(() => {
-    fetch(`https://equran.id/api/v2/surat/${surahId}`)
-      .then(res => res.json())
-      .then(res => {
-        setData(res.data);
-        setLoading(false);
+    if (surahDetailCache.has(surahId)) return undefined;
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    fetchJson(`https://equran.id/api/v2/surat/${surahId}`)
+      .then(detail => {
+        surahDetailCache.set(surahId, detail);
+        if (!cancelled) {
+          setData(detail);
+          setLoading(false);
+        }
+      })
+      .catch(err => {
+        if (!cancelled) {
+          setError(err.name === 'AbortError' ? 'Koneksi terlalu lama merespons.' : 'Server data sedang tidak dapat dijangkau.');
+          setLoading(false);
+        }
       });
-  }, [surahId]);
+    return () => { cancelled = true; };
+  }, [surahId, reloadKey]);
 
-  const toggleAudio = () => {
-    if (playing) {
+  useEffect(() => () => {
+    if (audioRef.current) {
       audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+      audioRef.current.removeAttribute('src');
+      audioRef.current.load();
     }
-    setPlaying(!playing);
+  }, []);
+
+  const toggleAudio = async () => {
+    if (!audioRef.current) return;
+    setAudioError(null);
+    try {
+      if (playing) {
+        audioRef.current.pause();
+        setPlaying(false);
+      } else {
+        await audioRef.current.play();
+        setPlaying(true);
+      }
+    } catch {
+      setPlaying(false);
+      setAudioError('Audio tidak dapat diputar. Periksa koneksi internet Anda, lalu coba lagi.');
+    }
   };
 
   return (
@@ -113,6 +193,8 @@ const SurahView = ({ surahId, onBack }) => {
             <div key={i} className="h-32 bg-gray-100 dark:bg-white/5 rounded-2xl shimmer"></div>
           ))}
         </div>
+      ) : error ? (
+        <FetchError message={error} onRetry={() => setReloadKey(k => k + 1)} />
       ) : (
         <>
           <div className="bg-gradient-to-br from-[#0D7377] to-[#0A0F1E] p-8 rounded-[2rem] text-white text-center shadow-xl">
@@ -131,6 +213,7 @@ const SurahView = ({ surahId, onBack }) => {
                   <Bookmark size={24} />
                </button>
             </div>
+            {audioError && <p className="mt-4 text-sm text-red-200" role="alert">{audioError}</p>}
           </div>
 
           <div className="space-y-12 max-w-4xl mx-auto mt-12">
