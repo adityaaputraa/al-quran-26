@@ -81,3 +81,46 @@ test('gagal fetch Qur-an menampilkan pesan dan tombol coba lagi', async ({ page 
   await expect(page.getByText("Gagal memuat data Al-Qur'an")).toBeVisible();
   await expect(page.getByRole('button', { name: /Coba Lagi/i })).toBeVisible();
 });
+
+test.describe('kejujuran lokasi Fase 2', () => {
+  test.use({
+    geolocation: { latitude: -7.4706, longitude: 110.2178 },
+    permissions: ['geolocation'],
+    timezoneId: 'Asia/Jakarta',
+  });
+
+  test('Magelang metode Kemenag dan kiblat per lokasi', async ({ page }) => {
+    const errors = watchConsole(page);
+    await mockQuranApi(page);
+    await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+07:00'));
+    await page.goto('/');
+    await page.getByRole('button', { name: /Shalat/i }).first().click();
+    await page.getByRole('button', { name: /Gunakan lokasi perangkat/i }).click();
+    await expect(page.getByText(/Lokasi perangkat · Metode Kemenag RI/)).toBeVisible();
+    // Jadwal Magelang 30 Des 2026 sumber Bimas Islam via EQuran: 04:01, 11:45, 15:11, 18:01, 19:17.
+    // Toleransi titik acuan/ihtiyath 1-2 menit; nilai aplikasi saat tes ditulis: 04:02, 11:45, 15:11, 18:01, 19:17.
+    for (const time of ['04:02', '11:45', '15:11', '18:01', '19:17']) {
+      await expect(page.getByText(time, { exact: true }).first()).toBeVisible();
+    }
+    await page.getByRole('button', { name: /Kiblat/i }).first().click();
+    await expect(page.getByText('294.67°')).toBeVisible();
+    await expect(page.getByText(/8\.3\d\d km/)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
+test('izin lokasi ditolak tidak menampilkan Jakarta, kota manual bekerja', async ({ page }) => {
+  const errors = watchConsole(page);
+  await mockQuranApi(page);
+  await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+07:00'));
+  await page.goto('/');
+  await page.getByRole('button', { name: /Shalat/i }).first().click();
+  await expect(page.getByText('Lokasi belum dipilih')).toBeVisible();
+  await expect(page.getByText(/Jakarta, Indonesia \(Otomatis\)/)).toHaveCount(0);
+  await page.getByRole('button', { name: /Gunakan lokasi perangkat/i }).click();
+  await expect(page.getByText(/Izin lokasi ditolak/)).toBeVisible();
+  await page.getByLabel('Pilih kota manual').selectOption('Magelang');
+  await expect(page.getByText(/Magelang · Metode Kemenag RI/)).toBeVisible();
+  await expect(page.getByText('11:45', { exact: true }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

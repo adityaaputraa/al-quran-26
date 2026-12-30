@@ -10,10 +10,9 @@ export const getGreeting = () => {
 };
 
 export const getHijriDate = () => {
-  // Simplistic Hijri conversion for demonstration
-  // In a real app, use a library like 'intl' or 'moment-hijri'
+  // Hisab Ummul Qura bawaan perangkat; awal bulan resmi mengikuti isbat pemerintah.
   const options = { day: 'numeric', month: 'long', year: 'numeric' };
-  return new Intl.DateTimeFormat('id-TN-u-ca-islamic-uma', options).format(new Date());
+  return new Intl.DateTimeFormat('id-ID-u-ca-islamic-uma', options).format(new Date());
 };
 
 export const getFormattedDate = () => {

@@ -17,10 +17,17 @@ const sources = [
   },
   {
     icon: Clock,
-    title: 'Waktu Shalat',
-    body: 'Dihitung di perangkat Anda memakai pustaka sumber terbuka adhan. Koordinat lokasi tidak dikirim ke server mana pun.',
+    title: 'Waktu Shalat dan Kiblat',
+    body: 'Dihitung di perangkat Anda memakai pustaka sumber terbuka adhan dengan kriteria Kemenag RI: Subuh matahari 20 derajat di bawah ufuk, Isya 18 derajat, Ashar Syafi\'i, ihtiyath +2 menit (Dzuhur +3, Terbit -2), dan Imsak 10 menit sebelum Subuh. Arah kiblat dihitung great-circle ke Ka\'bah dari koordinat Anda. Koordinat tidak dikirim ke server mana pun dan hanya disimpan di perangkat ini. Hasil dapat berbeda 1-2 menit dari jadwal masjid setempat.',
     link: 'https://github.com/batoulapps/adhan-js',
     linkLabel: 'adhan (GitHub)',
+  },
+  {
+    icon: Clock,
+    title: 'Kalender Hijriah',
+    body: 'Dihitung di perangkat dengan kalender hisab Ummul Qura bawaan Intl. Awal bulan resmi di Indonesia mengikuti rukyat dan sidang isbat pemerintah, sehingga dapat berbeda satu hari.',
+    link: 'https://bimasislam.kemenag.go.id',
+    linkLabel: 'Bimas Islam Kemenag RI',
   },
   {
     icon: Type,

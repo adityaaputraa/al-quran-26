@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import { LocationProvider } from './context/LocationContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Quran from './pages/Quran';
@@ -23,9 +24,11 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-        {renderContent()}
-      </Layout>
+      <LocationProvider>
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+          {renderContent()}
+        </Layout>
+      </LocationProvider>
     </ThemeProvider>
   );
 }

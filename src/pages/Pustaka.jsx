@@ -42,13 +42,13 @@ const Pustaka = () => {
                 </li>
               ))}
             </ul>
-            <button className="w-full mt-8 py-3 border border-gray-100 dark:border-white/5 rounded-xl text-xs font-bold text-gold">Baca Selengkapnya</button>
+            <p className="w-full mt-8 py-3 text-center text-xs font-bold text-gold">Materi lengkap segera hadir</p>
           </div>
         ))}
       </div>
 
       <div className="bg-white dark:bg-white/5 p-8 rounded-[2rem] border border-gray-100 dark:border-white/10">
-        <h3 className="font-bold mb-6">Asmaul Husna (99 Nama Allah)</h3>
+        <h3 className="font-bold mb-6">Asmaul Husna (5 dari 99 Nama Allah)</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
            {[
              { a: 'الرَّحْمَنُ', l: 'Ar-Rahman', t: 'Maha Pengasih' },
@@ -64,7 +64,7 @@ const Pustaka = () => {
              </div>
            ))}
         </div>
-        <button className="w-full mt-6 text-gold font-bold text-sm">Tampilkan Semua 99 Nama</button>
+        <p className="w-full mt-6 text-center text-gold font-bold text-sm">5 dari 99 nama ditampilkan; lengkapnya segera hadir</p>
       </div>
     </div>
   );

@@ -1,29 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Coordinates, CalculationMethod, PrayerTimes, SunnahTimes } from 'adhan';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation } from '../context/LocationContext';
+import { nextPrayer, prayerTimesForDate } from '../utils/prayer';
 
-export const usePrayerTimes = (latitude = -6.2088, longitude = 106.8456) => {
-  const [prayerData, setPrayerData] = useState(null);
+export const usePrayerTimes = () => {
+  const { location } = useLocation();
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    const coords = new Coordinates(latitude, longitude);
-    const date = new Date();
-    const params = CalculationMethod.MuslimWorldLeague();
-    const prayerTimes = new PrayerTimes(coords, date, params);
-    const sunnahTimes = new SunnahTimes(prayerTimes);
+    const timer = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
 
-    setPrayerData({
-      fajr: prayerTimes.fajr,
-      dhuhr: prayerTimes.dhuhr,
-      asr: prayerTimes.asr,
-      maghrib: prayerTimes.maghrib,
-      isha: prayerTimes.isha,
-      next: prayerTimes.nextPrayer(),
-      timeForNext: prayerTimes.timeForPrayer(prayerTimes.nextPrayer()),
-      imsak: new Date(prayerTimes.fajr.getTime() - 10 * 60 * 1000), // 10 mins before fajr
-      sunrise: prayerTimes.sunrise,
-      lastThird: sunnahTimes.lastThirdOfTheNight,
-    });
-  }, [latitude, longitude]);
-
-  return prayerData;
+  return useMemo(() => {
+    if (!location) return null;
+    const times = prayerTimesForDate(location, now);
+    const next = nextPrayer(location, now);
+    return {
+      ...times,
+      next: next.id,
+      nextName: next.name,
+      timeForNext: next.time,
+      location,
+    };
+  }, [location, now]);
 };

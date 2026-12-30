@@ -77,11 +77,11 @@ const Dzikir = () => {
       <div className="space-y-4">
         <h3 className="font-bold flex items-center gap-2"><Heart size={18} className="text-gold" /> Rekomendasi Dzikir</h3>
         {[
-          { id: 1, name: 'Dzikir Pagi', count: '10 Doa', time: 'Setelah Subuh' },
-          { id: 2, name: 'Dzikir Petang', count: '12 Doa', time: 'Setelah Ashar' },
-          { id: 3, name: 'Dzikir Setelah Shalat', count: '5 Doa', time: 'Setiap Shalat' },
+          { id: 1, name: 'Dzikir Pagi', count: 'Segera hadir', time: 'Setelah Subuh' },
+          { id: 2, name: 'Dzikir Petang', count: 'Segera hadir', time: 'Setelah Ashar' },
+          { id: 3, name: 'Dzikir Setelah Shalat', count: 'Segera hadir', time: 'Setiap Shalat' },
         ].map(item => (
-          <button key={item.id} className="w-full flex items-center justify-between p-6 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/10 hover:border-gold transition-colors">
+          <button key={item.id} type="button" disabled title="Segera hadir" className="opacity-70 cursor-not-allowed w-full flex items-center justify-between p-6 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/10 hover:border-gold transition-colors">
             <div className="text-left">
               <h4 className="font-bold">{item.name}</h4>
               <p className="text-xs text-gray-500">{item.count} • {item.time}</p>

@@ -20,8 +20,8 @@ const Haji = () => {
           <h3 className="text-2xl font-bold">Manasik Digital</h3>
           <p className="opacity-80 leading-relaxed">Panduan lengkap tata cara ibadah Haji dan Umrah sesuai sunnah Rasulullah SAW.</p>
           <div className="flex gap-4">
-            <button className="px-6 py-2 bg-gold text-white rounded-xl font-bold text-sm">Mulai Panduan</button>
-            <button className="px-6 py-2 bg-white/10 rounded-xl font-bold text-sm">Download PDF</button>
+            <span className="px-6 py-2 bg-gold/20 text-white rounded-xl font-bold text-sm">Panduan ringkas di bawah ini</span>
+            <span className="px-6 py-2 bg-white/10 rounded-xl font-bold text-sm">PDF segera hadir</span>
           </div>
         </div>
         <div className="w-32 h-32 bg-gold/20 rounded-full flex items-center justify-center">
@@ -54,7 +54,7 @@ const Haji = () => {
                 <p className="font-amiri text-xl text-right mb-2">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ...</p>
                 <p className="text-[10px] text-gray-500">&quot;Labbaikallahumma Labbaik...&quot;</p>
               </div>
-              <button className="w-full text-gold font-bold text-sm">Lihat Semua Doa</button>
+              <p className="text-center text-gold font-bold text-sm">Doa lengkap segera hadir</p>
             </div>
           </div>
 
